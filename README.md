@@ -1,17 +1,13 @@
-# CareSync Health Network — Databricks Medallion Lakehouse
+# CareSync Health Network — Databricks Medallion Lakehouse & AI Analytics
 
-PySpark transformation, governance, and analytics layer for the **CareSync Health Network** Azure Data Engineering project.
+End-to-end healthcare data engineering project for **CareSync Health Network**—covering Medallion architecture transformations (Bronze, Silver, Gold), governance with **Unity Catalog**, and BI/natural-language querying using **Azure Databricks**, **PySpark**, and **Delta Lake**.
 
-> **Companion Repository (ADF Ingestion & Orchestration):** [ADF Ingestion Repo](https://github.com/<your-username>/<your-adf-repo>)
+> **Companion ADF Repository:** [CareSync ADF Ingestion & Orchestration]
+## Medallion Pipeline Flow
+- **`landing_to_bronze`:** Parameterized notebook that ingests raw data from ADLS Gen2 landing folders (both PostgreSQL extracts and external partner CSVs) into Bronze Delta tables.
+- **`bronze_to_silver`:** Cleanses, standardizes, and deduplicates records into Silver Delta tables using metadata-driven write modes (`Full` overwrite, incremental `Merge` upserts, and `Append`).
+- **`silver_to_gold`:** Builds business-ready Gold dimension and fact tables based on Source-to-Target Mapping (STTM) rules for reporting and analytics.
 
-## What This Repo Covers
-- **Medallion Architecture:** Reusable PySpark notebooks moving data across **Bronze**, **Silver**, and **Gold** Delta tables using Source-to-Target Mapping (STTM).
-- **Governance:** Tables managed through **Unity Catalog**.
-- **Consumption:** Databricks AI/BI dashboard and natural-language querying via **Databricks Genie**.
-
-## Lakehouse Flow
-
-[ADLS Gen2 Landing] ──▶ [Bronze] ──▶ [Silver] ──▶ [Gold] ──▶ [Unity Catalog]
-                                                                    │
-                                                     ┌──────────────┴──────────────┐
-                                              [AI/BI Dashboard]             [Databricks Genie]
+## Governance & Consumption
+- **Unity Catalog:** Manages schemas, tables, and data access across the Bronze, Silver, and Gold layers.
+- **Databricks AI/BI Dashboard & Genie:** Provides interactive healthcare dashboards and natural-language querying via a custom **Genie Agent** and **Genie One** for business users.
